@@ -133,3 +133,36 @@ describe('NotificationItem interactions', () => {
     );
   });
 });
+
+describe('NotificationItem description truncation', () => {
+  const longDescription = 'A very long description that does not fit on two lines';
+
+  // jsdom has no layout, so fake the clamped element's overflow
+  const mockOverflow = (overflowing: boolean) => {
+    jest
+      .spyOn(HTMLElement.prototype, 'scrollHeight', 'get')
+      .mockReturnValue(overflowing ? 100 : 40);
+    jest.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(40);
+  };
+
+  afterEach(() => jest.restoreAllMocks());
+
+  it('shows the full description in a tooltip on hover when truncated', async () => {
+    mockOverflow(true);
+    renderNotificationItem({ ...makeNotification('1', false), description: longDescription });
+
+    await userEvent.hover(screen.getByText(longDescription));
+
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(longDescription);
+  });
+
+  it('does not show a tooltip when the description fits', async () => {
+    mockOverflow(false);
+    renderNotificationItem(makeNotification('1', false));
+
+    await userEvent.hover(screen.getByText('Test description'));
+
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+  });
+});
