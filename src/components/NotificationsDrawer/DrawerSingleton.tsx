@@ -48,6 +48,7 @@ const initialState: NotificationDrawerState = {
   bundleIdToNameMap: new Map(),
   hasNotificationsPermissions: false,
   hasUnread: false,
+  unreadCount: 0,
   ready: false,
   initializing: false,
 };
@@ -97,6 +98,7 @@ export class DrawerSingleton {
   ) => {
     await this.fetchFilterConfig(mounted);
     await this.getNotifications();
+    await this.fetchUnreadCount();
     if (addWsEventListener) {
       // initialize is public, so guard against stacking listeners if it is called again
       DrawerSingleton._unregisterWsListener?.();
@@ -182,6 +184,21 @@ export class DrawerSingleton {
     }
   };
 
+  // The drawer list is capped, so get the real unread total from the API's meta.count
+  private fetchUnreadCount = async () => {
+    try {
+      const { meta } = await getDrawerEntries({
+        limit: 1,
+        startDate: getDateDaysAgo(7),
+        readStatus: false,
+      });
+      DrawerSingleton._state.unreadCount = meta?.count ?? 0;
+      DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
+    } catch (error) {
+      console.error('Unable to get unread notification count', error);
+    }
+  };
+
   public updateSelectedStatus = async (read: boolean) => {
     try {
       const selected = DrawerSingleton._state.notificationData.filter(
@@ -202,6 +219,7 @@ export class DrawerSingleton {
         DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
 
         DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
+        void this.fetchUnreadCount();
       });
     } catch (e) {
       console.error('failed to update notification read status', e);
@@ -232,6 +250,7 @@ export class DrawerSingleton {
     ]);
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
+    void this.fetchUnreadCount();
   };
   public updateNotificationRead = (id: string, read: boolean) => {
     DrawerSingleton.getState().notificationData = DrawerSingleton.getState().notificationData.map(
@@ -240,6 +259,7 @@ export class DrawerSingleton {
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
 
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
+    void this.fetchUnreadCount();
   };
   public updateNotificationsSelected = (selected: boolean) => {
     DrawerSingleton.getState().notificationData = DrawerSingleton.getState().notificationData.map(
