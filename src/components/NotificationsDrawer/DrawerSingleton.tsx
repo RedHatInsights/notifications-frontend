@@ -174,6 +174,8 @@ export class DrawerSingleton {
 
       const data = await getDrawerEntries(params);
       DrawerSingleton._state.notificationData = data.data || [];
+      DrawerSingleton._state.count =
+        data.meta?.count ?? DrawerSingleton._state.notificationData.length;
       DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
 
       DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
@@ -230,6 +232,7 @@ export class DrawerSingleton {
       ...DrawerSingleton._state.notificationData,
       notification,
     ]);
+    DrawerSingleton._state.count += 1;
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
   };
