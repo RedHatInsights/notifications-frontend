@@ -207,7 +207,8 @@ export default defineMessages({
   drawerSubtitle: {
     id: 'drawerSubtitle',
     description: 'Subtitle below the notifications drawer header',
-    defaultMessage: 'Showing up to {count} most recent notifications.',
+    defaultMessage:
+      'Showing {shown} out of {total, plural, one {# notification} other {# notifications}}.',
   },
   viewAll: {
     id: 'viewAll',

@@ -23,7 +23,7 @@ export type NotificationsPayload = {
 
 export type NotificationDrawerState = {
   notificationData: NotificationData[];
-  count: number;
+  count: number; // Total events matching the drawer query, not just the loaded page
   filters: string[]; // Bundle IDs (UUIDs)
   filterConfig: FilterConfigItem[];
   bundleIdToNameMap: Map<string, string>; // Maps bundle ID (UUID) to bundle name

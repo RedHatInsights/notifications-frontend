@@ -143,3 +143,22 @@ describe('DrawerSingleton unread count', () => {
     expect(DrawerSingleton.getState().unreadCount).toBe(137);
   });
 });
+
+describe('DrawerSingleton total count', () => {
+  it('takes the total from meta.count and bumps it for each live arrival', async () => {
+    const DrawerSingleton = loadSingleton();
+    const { getDrawerEntries } = jest.requireMock<
+      typeof import('../../../api/helpers/notifications/drawer-entries-helper')
+    >('../../../api/helpers/notifications/drawer-entries-helper');
+    (getDrawerEntries as jest.Mock).mockResolvedValueOnce({
+      data: [makeNotification('1')],
+      meta: { count: 137 },
+    });
+
+    await DrawerSingleton.Instance.initialize(false);
+    expect(DrawerSingleton.getState().count).toBe(137);
+
+    DrawerSingleton.Instance.addNotification(makeNotification('2'));
+    expect(DrawerSingleton.getState().count).toBe(138);
+  });
+});
