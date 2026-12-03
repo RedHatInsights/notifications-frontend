@@ -291,7 +291,9 @@
       "toolingCommitSha": "8f6cf8270fd5c755cf1b48b60708cbb46963bcc7",
       "pullRequestAssignees": [
         "riccardo-forina"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "ja": {
       "phase": "pr-created",
