@@ -1,4 +1,5 @@
 import { NotificationData } from '../../../types/Drawer';
+import { MAX_NOTIFICATIONS } from '../constants';
 
 // subscribe() kicks off initialize(), which would otherwise hit the network
 jest.mock('../../../api/helpers/notifications/bundle-facets-helper', () => ({
@@ -75,20 +76,20 @@ describe('DrawerSingleton live notification cap', () => {
   });
 
   const fillToCap = (DrawerSingleton: ReturnType<typeof loadSingleton>) => {
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < MAX_NOTIFICATIONS; i++) {
       DrawerSingleton.Instance.addNotification(aged(`${i}`, i));
     }
   };
 
-  it('keeps at most 50 notifications as live ones arrive', () => {
+  it('keeps at most MAX_NOTIFICATIONS notifications as live ones arrive', () => {
     const DrawerSingleton = loadSingleton();
     fillToCap(DrawerSingleton);
-    expect(DrawerSingleton.getState().notificationData).toHaveLength(50);
+    expect(DrawerSingleton.getState().notificationData).toHaveLength(MAX_NOTIFICATIONS);
 
     DrawerSingleton.Instance.addNotification(aged('live-1', 100));
     DrawerSingleton.Instance.addNotification(aged('live-2', 101));
 
-    expect(DrawerSingleton.getState().notificationData).toHaveLength(50);
+    expect(DrawerSingleton.getState().notificationData).toHaveLength(MAX_NOTIFICATIONS);
   });
 
   it('evicts the oldest notification and keeps the newest arrival', () => {
@@ -117,11 +118,11 @@ describe('DrawerSingleton live notification cap', () => {
 
   it('caps the unread count that drives the bell badge', () => {
     const DrawerSingleton = loadSingleton();
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < MAX_NOTIFICATIONS + 10; i++) {
       DrawerSingleton.Instance.addNotification(aged(`${i}`, i));
     }
 
     const unread = DrawerSingleton.getState().notificationData.filter((n) => !n.read);
-    expect(unread).toHaveLength(50);
+    expect(unread).toHaveLength(MAX_NOTIFICATIONS);
   });
 });
