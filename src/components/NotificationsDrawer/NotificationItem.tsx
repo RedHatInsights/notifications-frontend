@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useIntl } from 'react-intl';
 import {
   NotificationDrawerListItem,
@@ -33,6 +33,13 @@ const CONFIGURE_EVENTS_PATH = '/settings/notifications/configure-events';
 const EVENT_PARAM = 'event';
 const TAB_PARAM = 'configuration';
 
+const descriptionClampStyle: React.CSSProperties = {
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: 2,
+  overflow: 'hidden',
+};
+
 interface NotificationItemProps {
   notification: NotificationData;
   onNavigateTo: (link: string) => void;
@@ -49,6 +56,21 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
 }) => {
   const intl = useIntl();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const descriptionRef = useRef<HTMLDivElement>(null);
+  const [isTruncated, setIsTruncated] = useState(false);
+
+  // Only offer the full-text tooltip when the 2-line clamp actually cuts the description off
+  useEffect(() => {
+    const element = descriptionRef.current;
+    if (!element) {
+      return;
+    }
+    const measure = () => setIsTruncated(element.scrollHeight > element.clientHeight);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [notification.description]);
 
   const onCheckboxToggle = (e: React.FormEvent<HTMLInputElement>) => {
     e.stopPropagation();
@@ -214,9 +236,18 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
             {notification.source}
           </Label>
         </a>
-        <span className="pf-u-display-block">
+        <div ref={descriptionRef} style={descriptionClampStyle}>
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{notification.description}</ReactMarkdown>
-        </span>
+        </div>
+        {isTruncated && (
+          <Tooltip
+            triggerRef={descriptionRef}
+            position="left-start"
+            content={
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{notification.description}</ReactMarkdown>
+            }
+          />
+        )}
       </NotificationDrawerListItemBody>
     </NotificationDrawerListItem>
   );
