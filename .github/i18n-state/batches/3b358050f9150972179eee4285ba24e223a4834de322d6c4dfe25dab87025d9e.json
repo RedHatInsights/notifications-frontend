@@ -326,7 +326,9 @@
       "toolingCommitSha": "faf9020f3be9f230d655c1ed0f295f7c67846068",
       "pullRequestAssignees": [
         "riccardo-forina"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "zh_cn": {
       "phase": "pr-created",
@@ -342,7 +344,9 @@
       "toolingCommitSha": "b90731becdd73c8230638b2c4ee8ada26568a3c8",
       "pullRequestAssignees": [
         "riccardo-forina"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     }
   },
   "importAsyncRequestId": "1911299678"
