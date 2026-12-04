@@ -14,6 +14,8 @@ const messages = defineMessages({
   },
 });
 
+export const MAX_BADGE_COUNT = 99;
+
 const DRAWER_SCOPE = 'notifications';
 const DRAWER_MODULE = './DrawerPanel';
 
@@ -27,11 +29,10 @@ const DrawerBell: React.ComponentType<DrawerBellProps> = ({ isNotificationDrawer
     drawerActions: { toggleDrawerContent },
   } = useChrome();
   const {
-    state: { hasUnread, ready, notificationData },
+    state: { ready, unreadCount },
   } = useNotificationDrawer();
   const [shouldNotify, setShouldNotify] = useState(false);
   const prevCountRef = useRef(0);
-  const unreadCount = (notificationData ?? []).filter((n) => !n.read).length;
 
   useEffect(() => {
     if (unreadCount > prevCountRef.current) {
@@ -51,8 +52,7 @@ const DrawerBell: React.ComponentType<DrawerBellProps> = ({ isNotificationDrawer
       >
         <NotificationBadge
           className="chr-c-notification-badge"
-          variant={hasUnread ? 'unread' : 'read'}
-          count={unreadCount}
+          variant={unreadCount > 0 ? 'unread' : 'read'}
           onClick={() => {
             toggleDrawerContent({
               scope: DRAWER_SCOPE,
@@ -64,7 +64,9 @@ const DrawerBell: React.ComponentType<DrawerBellProps> = ({ isNotificationDrawer
           isExpanded={isNotificationDrawerExpanded}
           shouldNotify={shouldNotify}
           onAnimationEnd={() => setShouldNotify(false)}
-        ></NotificationBadge>
+        >
+          {unreadCount > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : unreadCount || undefined}
+        </NotificationBadge>
       </Tooltip>
     </ToolbarItem>
   );
