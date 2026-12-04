@@ -19,6 +19,7 @@ export interface GetDrawerEntriesConfig {
 
 interface DrawerEntriesResponse {
   data: NotificationData[];
+  meta?: { count: number };
 }
 
 export async function getDrawerEntries(

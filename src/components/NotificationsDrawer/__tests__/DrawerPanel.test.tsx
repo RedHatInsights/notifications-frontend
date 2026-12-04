@@ -251,16 +251,22 @@ describe('DrawerPanel subtitle', () => {
     mockNavigate.mockClear();
   });
 
-  it('tells the user the list is capped at the newest 50 notifications', () => {
-    renderDrawerPanel([makeNotification('1', false)]);
+  it('shows how many notifications are displayed out of the total', () => {
+    setDrawerData([makeNotification('1', false), makeNotification('2', false)]);
+    const drawer = (useNotificationDrawer as jest.Mock)();
+    (useNotificationDrawer as jest.Mock).mockReturnValue({
+      ...drawer,
+      state: { ...drawer.state, count: 137 },
+    });
+    render(drawerPanelTree());
 
-    expect(screen.getByText(/Showing up to 50 most recent notifications\./)).toBeInTheDocument();
+    expect(screen.getByText(/Showing 2 out of 137 notifications\./)).toBeInTheDocument();
   });
 
   it('shows the subtitle even when there are no notifications', () => {
     renderDrawerPanel([]);
 
-    expect(screen.getByText(/Showing up to 50 most recent notifications\./)).toBeInTheDocument();
+    expect(screen.getByText(/Showing 0 out of 0 notifications\./)).toBeInTheDocument();
   });
 
   it('navigates to the event log when View all is clicked', async () => {

@@ -68,7 +68,7 @@
   "configureEvents.unauthorized.title": "You do not have access to configure events",
   "date": "Date",
   "dateFilter.to": "to",
-  "drawerSubtitle": "Showing up to {count} most recent notifications.",
+  "drawerSubtitle": "Showing {shown} out of {total, plural, one {# notification} other {# notifications}}.",
   "enabled": "Enabled",
   "endPointUrl": "Endpoint URL",
   "event": "Event",
