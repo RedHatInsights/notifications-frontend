@@ -53,8 +53,6 @@ const DrawerBell: React.ComponentType<DrawerBellProps> = ({ isNotificationDrawer
         <NotificationBadge
           className="chr-c-notification-badge"
           variant={unreadCount > 0 ? 'unread' : 'read'}
-          // NotificationBadge shows `count` whenever it's > 0, so pass the "99+" label as children instead
-          count={unreadCount > MAX_BADGE_COUNT ? undefined : unreadCount}
           onClick={() => {
             toggleDrawerContent({
               scope: DRAWER_SCOPE,
@@ -67,7 +65,7 @@ const DrawerBell: React.ComponentType<DrawerBellProps> = ({ isNotificationDrawer
           shouldNotify={shouldNotify}
           onAnimationEnd={() => setShouldNotify(false)}
         >
-          {unreadCount > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : undefined}
+          {unreadCount > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : unreadCount || undefined}
         </NotificationBadge>
       </Tooltip>
     </ToolbarItem>
