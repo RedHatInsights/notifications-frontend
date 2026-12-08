@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "key": "3b358050f9150972179eee4285ba24e223a4834de322d6c4dfe25dab87025d9e",
-  "phase": "ready",
+  "phase": "completed",
   "repository": "RedHatInsights/notifications-frontend",
   "baseRef": "master",
   "sourceCommit": "0cd0ed837570dd8fa7490024cb015e5ee08198ff",
@@ -309,7 +309,9 @@
       "toolingCommitSha": "62bf5539821610111fa66168ca13c6b29d63912f",
       "pullRequestAssignees": [
         "riccardo-forina"
-      ]
+      ],
+      "pullRequestFinalized": true,
+      "pullRequestMerged": true
     },
     "ko": {
       "phase": "pr-created",
