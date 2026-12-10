@@ -205,10 +205,10 @@ export default defineMessages({
     defaultMessage: 'View in event log',
   },
   drawerSubtitle: {
-    id: 'drawerSubtitle',
+    id: 'drawerSubtitleShownOfTotal',
     description: 'Subtitle below the notifications drawer header',
     defaultMessage:
-      'Showing {shown} out of {total, plural, one {# notification} other {# notifications}}.',
+      '{total, plural, one {Showing {shown, number} out of # notification.} other {Showing {shown, number} out of # notifications.}}',
   },
   viewAll: {
     id: 'viewAll',

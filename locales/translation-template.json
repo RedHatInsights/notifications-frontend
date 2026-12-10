@@ -209,8 +209,8 @@
   "dateFilter.to": {
     "defaultMessage": "to"
   },
-  "drawerSubtitle": {
-    "defaultMessage": "Showing {shown} out of {total, plural, one {# notification} other {# notifications}}.",
+  "drawerSubtitleShownOfTotal": {
+    "defaultMessage": "{total, plural, one {Showing {shown, number} out of # notification.} other {Showing {shown, number} out of # notifications.}}",
     "description": "Subtitle below the notifications drawer header"
   },
   "enabled": {
