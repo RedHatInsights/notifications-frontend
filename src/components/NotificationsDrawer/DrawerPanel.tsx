@@ -20,7 +20,7 @@ import NotificationItem from './NotificationItem';
 import { EmptyNotifications } from './EmptyNotifications';
 import useNotificationDrawer from '../../hooks/useNotificationDrawer';
 import { ActionDropdown, FilterDropdown } from './Dropdowns';
-import { MAX_NOTIFICATIONS } from './DrawerSingleton';
+import { MAX_NOTIFICATIONS } from './constants';
 import messages from '../../properties/DefinedMessages';
 
 const EVENT_LOG_PATH = '/settings/notifications/eventlog';

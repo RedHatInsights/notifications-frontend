@@ -5,6 +5,7 @@ import { getBundleFacets } from '../../api/helpers/notifications/bundle-facets-h
 import { getDrawerEntries } from '../../api/helpers/notifications/drawer-entries-helper';
 import { updateNotificationReadStatus } from '../../api/helpers/notifications/update-read-status-helper';
 import { ensureUtcTimestamp } from '../../utils/dateUtils';
+import { MAX_NOTIFICATIONS } from './constants';
 
 import {
   FilterConfigItem,
@@ -19,8 +20,6 @@ interface Bundle {
   displayName: string;
   children: Bundle[];
 }
-
-export const MAX_NOTIFICATIONS = 50;
 
 // Live arrivals are appended to the fetched page, so drop the oldest to keep the drawer
 // showing the same newest MAX_NOTIFICATIONS entries a page refresh would load

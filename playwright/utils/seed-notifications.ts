@@ -1,5 +1,6 @@
 import { readFileSync } from 'fs';
 import { type BrowserContext } from 'playwright';
+import { MAX_NOTIFICATIONS } from '../../src/components/NotificationsDrawer/constants';
 import { TIMEOUTS } from '../test-constants';
 import { createUniqueArchive } from './archive-helper';
 
@@ -11,7 +12,7 @@ function getDrawerApiUrl(): string {
   const d = new Date();
   d.setDate(d.getDate() - 7);
   const startDate = d.toISOString().split('.')[0];
-  return `/api/notifications/v1.0/notifications/drawer?startDate=${startDate}&limit=50`;
+  return `/api/notifications/v1.0/notifications/drawer?startDate=${startDate}&limit=${MAX_NOTIFICATIONS}`;
 }
 
 /**
