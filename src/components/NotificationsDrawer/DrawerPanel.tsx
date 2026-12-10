@@ -20,7 +20,6 @@ import NotificationItem from './NotificationItem';
 import { EmptyNotifications } from './EmptyNotifications';
 import useNotificationDrawer from '../../hooks/useNotificationDrawer';
 import { ActionDropdown, FilterDropdown } from './Dropdowns';
-import { MAX_NOTIFICATIONS } from './constants';
 import messages from '../../properties/DefinedMessages';
 
 const EVENT_LOG_PATH = '/settings/notifications/eventlog';
@@ -231,7 +230,10 @@ const DrawerPanelBase = ({ toggleDrawer }: DrawerPanelProps) => {
       </NotificationDrawerHeader>
       <div className="pf-v6-u-px-md pf-v6-u-pb-sm">
         <Content component="small">
-          {intl.formatMessage(messages.drawerSubtitle, { count: MAX_NOTIFICATIONS })}{' '}
+          {intl.formatMessage(messages.drawerSubtitle, {
+            shown: filteredNotifications.length,
+            total: state.count,
+          })}{' '}
           <Button variant="link" isInline onClick={() => onNavigateTo(EVENT_LOG_PATH)}>
             {intl.formatMessage(messages.viewAll)}
           </Button>
