@@ -257,7 +257,6 @@
       "pullRequestUrl": "https://github.com/RedHatInsights/notifications-frontend/pull/1112",
       "pullRequestBranch": "i18n/phrase-bf2761c9f79e5312-ja",
       "pullRequestBatchKey": "bf2761c9f79e531271439b153dac3044e7a7f9a8ab304565759ed1c53ef5cb7a",
-      "pullRequestAssigneesPending": true,
       "toolingCommitSha": "b9873fad2834169a25df24008e8eeed6432ba39f"
     },
     "ko": {
