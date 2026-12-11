@@ -8,6 +8,9 @@ jest.mock('../../../api/helpers/notifications/bundle-facets-helper', () => ({
 jest.mock('../../../api/helpers/notifications/drawer-entries-helper', () => ({
   getDrawerEntries: jest.fn(() => Promise.resolve({ data: [] })),
 }));
+jest.mock('../../../api/helpers/notifications/update-read-status-helper', () => ({
+  updateNotificationReadStatus: jest.fn(() => Promise.resolve()),
+}));
 
 const makeNotification = (id: string, read = false): NotificationData => ({
   id,
@@ -165,6 +168,31 @@ describe('DrawerSingleton unread count', () => {
     const DrawerSingleton = loadSingleton();
     DrawerSingleton.Instance.addNotification(makeNotification('1'));
     expect(DrawerSingleton.getState().unreadCount).toBe(1);
+
+    DrawerSingleton.Instance.updateNotificationRead('1', true);
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
+  it('only adjusts unreadCount for rows whose state actually changes in bulk', async () => {
+    const DrawerSingleton = loadSingleton();
+    // 2 unread + 1 already read
+    DrawerSingleton.Instance.addNotification(makeNotification('1', false));
+    DrawerSingleton.Instance.addNotification(makeNotification('2', false));
+    DrawerSingleton.Instance.addNotification(makeNotification('3', true));
+    expect(DrawerSingleton.getState().unreadCount).toBe(2);
+
+    // Select all
+    DrawerSingleton.Instance.updateNotificationsSelected(true);
+
+    // Mark all as read — only the 2 unread ones should change the count
+    await DrawerSingleton.Instance.updateSelectedStatus(true);
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
+  it('does not change unreadCount when marking an already-read notification as read', () => {
+    const DrawerSingleton = loadSingleton();
+    DrawerSingleton.Instance.addNotification(makeNotification('1', true));
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
 
     DrawerSingleton.Instance.updateNotificationRead('1', true);
     expect(DrawerSingleton.getState().unreadCount).toBe(0);

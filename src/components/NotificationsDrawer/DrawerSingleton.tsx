@@ -218,8 +218,9 @@ export class DrawerSingleton {
               : notification
         );
         DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
-        // Adjust unreadCount locally: selected items were toggled to `read`
-        const delta = read ? -selected.length : selected.length;
+        // Only count rows whose read state actually changed
+        const changed = selected.filter((n) => n.read !== read).length;
+        const delta = read ? -changed : changed;
         DrawerSingleton._state.unreadCount = Math.max(
           0,
           DrawerSingleton._state.unreadCount + delta
@@ -263,14 +264,18 @@ export class DrawerSingleton {
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
   };
   public updateNotificationRead = (id: string, read: boolean) => {
+    const existing = DrawerSingleton.getState().notificationData.find((n) => n.id === id);
+    const stateChanged = existing && existing.read !== read;
     DrawerSingleton.getState().notificationData = DrawerSingleton.getState().notificationData.map(
       (notification) => (notification.id === id ? { ...notification, read } : notification)
     );
-    // Adjust unreadCount locally: one notification toggled
-    DrawerSingleton._state.unreadCount = Math.max(
-      0,
-      DrawerSingleton._state.unreadCount + (read ? -1 : 1)
-    );
+    // Only adjust if the read state actually changed
+    if (stateChanged) {
+      DrawerSingleton._state.unreadCount = Math.max(
+        0,
+        DrawerSingleton._state.unreadCount + (read ? -1 : 1)
+      );
+    }
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
 
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
