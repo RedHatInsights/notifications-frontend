@@ -83,6 +83,7 @@ describe('drawer live notifications over the websocket', () => {
       bundleIdToNameMap: new Map(),
       hasNotificationsPermissions: false,
       hasUnread: false,
+      unreadCount: 0,
       ready: false,
       initializing: false,
     });
@@ -147,12 +148,19 @@ describe('drawer live notifications over the websocket', () => {
     expect(renderedTitles()).toEqual(['Notification live', 'Notification 1']);
   });
 
-  it('flags unread when a live notification arrives', async () => {
+  it('updates the unread badge from live events without fetching the drawer again', async () => {
     await renderDrawer([makeNotification('1', 60, true)]);
     expect(DrawerSingleton.getState().hasUnread).toBe(false);
+    mockGetDrawerEntries.mockClear();
 
-    emitWsEvent(makeNotification('live', 0));
+    const live = makeNotification('live', 1);
+    emitWsEvent(live);
+    emitWsEvent(live);
+    emitWsEvent(makeNotification('live-read', 0, true));
+    emitWsEvent(makeNotification('another-unread', 0));
 
     expect(DrawerSingleton.getState().hasUnread).toBe(true);
+    expect(DrawerSingleton.getState().unreadCount).toBe(2);
+    expect(mockGetDrawerEntries).not.toHaveBeenCalled();
   });
 });
