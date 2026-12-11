@@ -191,6 +191,18 @@ describe('DrawerSingleton unread count', () => {
     expect(DrawerSingleton.getState().unreadCount).toBe(1);
   });
 
+  it('clamps unreadCount to 0 when bulk mark-as-read would go negative', async () => {
+    const DrawerSingleton = loadSingleton();
+    // Add an unread notification but force unreadCount out of sync (simulating drift)
+    DrawerSingleton.Instance.addNotification(makeNotification('1', false));
+    DrawerSingleton.getState().unreadCount = 0; // artificially low
+
+    DrawerSingleton.Instance.updateNotificationsSelected(true);
+    await DrawerSingleton.Instance.updateSelectedStatus(true);
+
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
   it('does not change unreadCount when marking an already-read notification as read', () => {
     const DrawerSingleton = loadSingleton();
     DrawerSingleton.Instance.addNotification(makeNotification('1', true));
