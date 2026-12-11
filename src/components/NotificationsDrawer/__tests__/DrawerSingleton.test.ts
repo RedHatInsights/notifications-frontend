@@ -181,12 +181,14 @@ describe('DrawerSingleton unread count', () => {
     DrawerSingleton.Instance.addNotification(makeNotification('3', true));
     expect(DrawerSingleton.getState().unreadCount).toBe(2);
 
-    // Select all
+    // Select the first three, then add an unselected unread notification
     DrawerSingleton.Instance.updateNotificationsSelected(true);
+    DrawerSingleton.Instance.addNotification(makeNotification('4', false));
+    expect(DrawerSingleton.getState().unreadCount).toBe(3);
 
-    // Mark all as read — only the 2 unread ones should change the count
+    // Mark selected as read — only the 2 selected unread ones should change
     await DrawerSingleton.Instance.updateSelectedStatus(true);
-    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+    expect(DrawerSingleton.getState().unreadCount).toBe(1);
   });
 
   it('does not change unreadCount when marking an already-read notification as read', () => {
