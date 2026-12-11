@@ -218,9 +218,15 @@ export class DrawerSingleton {
               : notification
         );
         DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
+        // Only count rows whose read state actually changed
+        const changed = selected.filter((n) => n.read !== read).length;
+        const delta = read ? -changed : changed;
+        DrawerSingleton._state.unreadCount = Math.max(
+          0,
+          DrawerSingleton._state.unreadCount + delta
+        );
 
         DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
-        void this.fetchUnreadCount();
       });
     } catch (e) {
       console.error('failed to update notification read status', e);
@@ -250,18 +256,29 @@ export class DrawerSingleton {
       notification,
     ]);
     DrawerSingleton._state.count += 1;
+    // New notifications arrive as unread, so bump the local unread count
+    if (!notification.read) {
+      DrawerSingleton._state.unreadCount += 1;
+    }
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
-    void this.fetchUnreadCount();
   };
   public updateNotificationRead = (id: string, read: boolean) => {
+    const existing = DrawerSingleton.getState().notificationData.find((n) => n.id === id);
+    const stateChanged = existing && existing.read !== read;
     DrawerSingleton.getState().notificationData = DrawerSingleton.getState().notificationData.map(
       (notification) => (notification.id === id ? { ...notification, read } : notification)
     );
+    // Only adjust if the read state actually changed
+    if (stateChanged) {
+      DrawerSingleton._state.unreadCount = Math.max(
+        0,
+        DrawerSingleton._state.unreadCount + (read ? -1 : 1)
+      );
+    }
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
 
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
-    void this.fetchUnreadCount();
   };
   public updateNotificationsSelected = (selected: boolean) => {
     DrawerSingleton.getState().notificationData = DrawerSingleton.getState().notificationData.map(

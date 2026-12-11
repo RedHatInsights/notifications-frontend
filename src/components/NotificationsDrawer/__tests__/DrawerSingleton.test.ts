@@ -8,6 +8,9 @@ jest.mock('../../../api/helpers/notifications/bundle-facets-helper', () => ({
 jest.mock('../../../api/helpers/notifications/drawer-entries-helper', () => ({
   getDrawerEntries: jest.fn(() => Promise.resolve({ data: [] })),
 }));
+jest.mock('../../../api/helpers/notifications/update-read-status-helper', () => ({
+  updateNotificationReadStatus: jest.fn(() => Promise.resolve()),
+}));
 
 const makeNotification = (id: string, read = false): NotificationData => ({
   id,
@@ -128,12 +131,15 @@ describe('DrawerSingleton live notification cap', () => {
 });
 
 describe('DrawerSingleton unread count', () => {
-  it('reads the unread total from meta.count of an unread-only query', async () => {
+  it('reads the unread total from meta.count of an unread-only query on init', async () => {
     const DrawerSingleton = loadSingleton();
     const { getDrawerEntries } = jest.requireMock<
       typeof import('../../../api/helpers/notifications/drawer-entries-helper')
     >('../../../api/helpers/notifications/drawer-entries-helper');
-    (getDrawerEntries as jest.Mock).mockResolvedValue({ data: [], meta: { count: 137 } });
+    // First call: getNotifications, second call: fetchUnreadCount
+    (getDrawerEntries as jest.Mock)
+      .mockResolvedValueOnce({ data: [], meta: { count: 50 } })
+      .mockResolvedValueOnce({ data: [], meta: { count: 137 } });
 
     await DrawerSingleton.Instance.initialize(true);
 
@@ -141,6 +147,82 @@ describe('DrawerSingleton unread count', () => {
       expect.objectContaining({ readStatus: false, limit: 1 })
     );
     expect(DrawerSingleton.getState().unreadCount).toBe(137);
+  });
+
+  it('increments unreadCount locally when a new unread notification arrives', () => {
+    const DrawerSingleton = loadSingleton();
+    DrawerSingleton.Instance.addNotification(makeNotification('1'));
+    expect(DrawerSingleton.getState().unreadCount).toBe(1);
+
+    DrawerSingleton.Instance.addNotification(makeNotification('2'));
+    expect(DrawerSingleton.getState().unreadCount).toBe(2);
+  });
+
+  it('does not increment unreadCount for a read notification', () => {
+    const DrawerSingleton = loadSingleton();
+    DrawerSingleton.Instance.addNotification(makeNotification('1', true));
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
+  it('decrements unreadCount when a notification is marked as read', () => {
+    const DrawerSingleton = loadSingleton();
+    DrawerSingleton.Instance.addNotification(makeNotification('1'));
+    expect(DrawerSingleton.getState().unreadCount).toBe(1);
+
+    DrawerSingleton.Instance.updateNotificationRead('1', true);
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
+  it('only adjusts unreadCount for rows whose state actually changes in bulk', async () => {
+    const DrawerSingleton = loadSingleton();
+    // 2 unread + 1 already read
+    DrawerSingleton.Instance.addNotification(makeNotification('1', false));
+    DrawerSingleton.Instance.addNotification(makeNotification('2', false));
+    DrawerSingleton.Instance.addNotification(makeNotification('3', true));
+    expect(DrawerSingleton.getState().unreadCount).toBe(2);
+
+    // Select the first three, then add an unselected unread notification
+    DrawerSingleton.Instance.updateNotificationsSelected(true);
+    DrawerSingleton.Instance.addNotification(makeNotification('4', false));
+    expect(DrawerSingleton.getState().unreadCount).toBe(3);
+
+    // Mark selected as read — only the 2 selected unread ones should change
+    await DrawerSingleton.Instance.updateSelectedStatus(true);
+    expect(DrawerSingleton.getState().unreadCount).toBe(1);
+  });
+
+  it('clamps unreadCount to 0 when bulk mark-as-read would go negative', async () => {
+    const DrawerSingleton = loadSingleton();
+    // Add an unread notification but force unreadCount out of sync (simulating drift)
+    DrawerSingleton.Instance.addNotification(makeNotification('1', false));
+    DrawerSingleton.getState().unreadCount = 0; // artificially low
+
+    DrawerSingleton.Instance.updateNotificationsSelected(true);
+    await DrawerSingleton.Instance.updateSelectedStatus(true);
+
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
+  it('does not change unreadCount when marking an already-read notification as read', () => {
+    const DrawerSingleton = loadSingleton();
+    DrawerSingleton.Instance.addNotification(makeNotification('1', true));
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+
+    DrawerSingleton.Instance.updateNotificationRead('1', true);
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
+  it('does not make an API call when toggling read status', () => {
+    const DrawerSingleton = loadSingleton();
+    const { getDrawerEntries } = jest.requireMock<
+      typeof import('../../../api/helpers/notifications/drawer-entries-helper')
+    >('../../../api/helpers/notifications/drawer-entries-helper');
+    (getDrawerEntries as jest.Mock).mockClear();
+
+    DrawerSingleton.Instance.addNotification(makeNotification('1'));
+    DrawerSingleton.Instance.updateNotificationRead('1', true);
+
+    expect(getDrawerEntries).not.toHaveBeenCalled();
   });
 });
 
