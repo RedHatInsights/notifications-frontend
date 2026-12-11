@@ -6,9 +6,11 @@ import { useChrome } from '@redhat-cloud-services/frontend-components/useChrome'
  * fallback logic themselves: while the property is undefined we render
  * English (defaultMessage) with the locale left to the provider's default.
  *
- * TODO: drop the cast when frontend-components types gain `language`.
+ * The API was renamed `language` -> `locale` in RHCLOUD-53835 without an
+ * alias; read the new property while the frontend-components upgrade is
+ * handled separately.
  */
 export function useChromeLocale(): string {
-  const chrome = useChrome() as { language?: string } | undefined;
-  return chrome?.language ?? 'en';
+  const chrome = useChrome() as { locale?: string } | undefined;
+  return chrome?.locale ?? 'en';
 }
