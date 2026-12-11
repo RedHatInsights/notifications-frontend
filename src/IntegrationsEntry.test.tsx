@@ -3,11 +3,11 @@ import * as React from 'react';
 
 import IntegrationsEntry from './IntegrationsEntry';
 
-let mockChromeLanguage: string | undefined;
+let mockChromeLocale: string | undefined;
 
 jest.mock('@redhat-cloud-services/frontend-components/useChrome', () => {
   const mockUseChrome = jest.fn(() => ({
-    language: mockChromeLanguage,
+    locale: mockChromeLocale,
     auth: { getToken: jest.fn() },
   }));
   return { __esModule: true, default: mockUseChrome, useChrome: mockUseChrome };
@@ -53,11 +53,11 @@ jest.mock('react-fetching-library', () => ({
 
 describe('IntegrationsEntry locale', () => {
   afterEach(() => {
-    mockChromeLanguage = undefined;
+    mockChromeLocale = undefined;
   });
 
   it('passes the Chrome language to IntlMessagesProvider', () => {
-    mockChromeLanguage = 'fr';
+    mockChromeLocale = 'fr';
 
     render(<IntegrationsEntry />);
 
@@ -65,7 +65,7 @@ describe('IntegrationsEntry locale', () => {
   });
 
   it('falls back to English when Chrome has no language', () => {
-    mockChromeLanguage = undefined;
+    mockChromeLocale = undefined;
 
     render(<IntegrationsEntry />);
 
