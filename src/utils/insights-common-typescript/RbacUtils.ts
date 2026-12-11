@@ -1,9 +1,21 @@
-import { AccessApi, AccessPagination } from '@redhat-cloud-services/rbac-client';
 import axios from 'axios';
 
 const BASE_PATH = '/api/rbac/v1';
 
-const rbacClient = new AccessApi(undefined, BASE_PATH, axios.create());
+/**
+ * Structural stand-ins for the rbac-client access pagination payload —
+ * only the shape RbacPermissionsBuilder consumes. The generated client
+ * moved to a functional API at 6.x; we only need this one request.
+ */
+interface AccessRecord {
+  permission: string;
+}
+
+interface AccessPagination {
+  data: Array<AccessRecord>;
+}
+
+const rbacAxios = axios.create({ baseURL: BASE_PATH });
 
 type Verb = string;
 type What = string;
@@ -82,7 +94,7 @@ export class RbacPermissionsBuilder {
 }
 
 export const fetchRBAC = (appQuery: string): Promise<Rbac> =>
-  rbacClient
-    .getPrincipalAccess(appQuery)
+  rbacAxios
+    .get('/access/', { params: { application: appQuery } })
     .then((response) => new RbacPermissionsBuilder(response.data))
     .then((builder: RbacPermissionsBuilder): Rbac => new Rbac(builder.build()));

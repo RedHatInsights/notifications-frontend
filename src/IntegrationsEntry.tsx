@@ -7,7 +7,8 @@ import { Provider } from 'react-redux';
 
 import IntegrationsApp from './app/IntegrationsApp';
 import { AppEntryProps } from './AppEntry';
-import { IntlMessagesProvider, useChromeLocale } from './shared/i18n';
+import { useChromeLocale } from '@redhat-cloud-services/frontend-components/useChromeLocale';
+import { IntlMessagesProvider } from './shared/i18n';
 import { getNotificationsRegistry } from './store/Store';
 import { createFetchingClient } from './utils/insights-common-typescript';
 
@@ -15,7 +16,7 @@ enableMapSet();
 
 const IntegrationsEntry: React.FunctionComponent<AppEntryProps> = (props) => {
   const { auth } = useChrome();
-  const locale = useChromeLocale();
+  const locale = useChromeLocale() ?? 'en';
 
   const client = React.useMemo(
     () =>
