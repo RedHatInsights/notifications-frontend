@@ -128,12 +128,15 @@ describe('DrawerSingleton live notification cap', () => {
 });
 
 describe('DrawerSingleton unread count', () => {
-  it('reads the unread total from meta.count of an unread-only query', async () => {
+  it('reads the unread total from meta.count of an unread-only query on init', async () => {
     const DrawerSingleton = loadSingleton();
     const { getDrawerEntries } = jest.requireMock<
       typeof import('../../../api/helpers/notifications/drawer-entries-helper')
     >('../../../api/helpers/notifications/drawer-entries-helper');
-    (getDrawerEntries as jest.Mock).mockResolvedValue({ data: [], meta: { count: 137 } });
+    // First call: getNotifications, second call: fetchUnreadCount
+    (getDrawerEntries as jest.Mock)
+      .mockResolvedValueOnce({ data: [], meta: { count: 50 } })
+      .mockResolvedValueOnce({ data: [], meta: { count: 137 } });
 
     await DrawerSingleton.Instance.initialize(true);
 
@@ -141,6 +144,43 @@ describe('DrawerSingleton unread count', () => {
       expect.objectContaining({ readStatus: false, limit: 1 })
     );
     expect(DrawerSingleton.getState().unreadCount).toBe(137);
+  });
+
+  it('increments unreadCount locally when a new unread notification arrives', () => {
+    const DrawerSingleton = loadSingleton();
+    DrawerSingleton.Instance.addNotification(makeNotification('1'));
+    expect(DrawerSingleton.getState().unreadCount).toBe(1);
+
+    DrawerSingleton.Instance.addNotification(makeNotification('2'));
+    expect(DrawerSingleton.getState().unreadCount).toBe(2);
+  });
+
+  it('does not increment unreadCount for a read notification', () => {
+    const DrawerSingleton = loadSingleton();
+    DrawerSingleton.Instance.addNotification(makeNotification('1', true));
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
+  it('decrements unreadCount when a notification is marked as read', () => {
+    const DrawerSingleton = loadSingleton();
+    DrawerSingleton.Instance.addNotification(makeNotification('1'));
+    expect(DrawerSingleton.getState().unreadCount).toBe(1);
+
+    DrawerSingleton.Instance.updateNotificationRead('1', true);
+    expect(DrawerSingleton.getState().unreadCount).toBe(0);
+  });
+
+  it('does not make an API call when toggling read status', () => {
+    const DrawerSingleton = loadSingleton();
+    const { getDrawerEntries } = jest.requireMock<
+      typeof import('../../../api/helpers/notifications/drawer-entries-helper')
+    >('../../../api/helpers/notifications/drawer-entries-helper');
+    (getDrawerEntries as jest.Mock).mockClear();
+
+    DrawerSingleton.Instance.addNotification(makeNotification('1'));
+    DrawerSingleton.Instance.updateNotificationRead('1', true);
+
+    expect(getDrawerEntries).not.toHaveBeenCalled();
   });
 });
 
