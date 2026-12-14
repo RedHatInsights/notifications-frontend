@@ -1,3 +1,4 @@
 {
-  "extends": ["github>RedHatInsights/shared-workflows//renovate/frontend"]
+  "extends": ["github>RedHatInsights/shared-workflows//renovate/frontend"],
+  "ignoreDeps": ["fullsend-ai/fullsend"]
 }
