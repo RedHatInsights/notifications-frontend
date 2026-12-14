@@ -150,6 +150,30 @@ describe('DrawerSingleton unread count', () => {
     expect(DrawerSingleton.getState().unreadCount).toBe(2);
   });
 
+  it('does not reset unreadCount when a bundle filter is applied', async () => {
+    const DrawerSingleton = loadSingleton();
+    const { getDrawerEntries } = jest.requireMock<
+      typeof import('../../../api/helpers/notifications/drawer-entries-helper')
+    >('../../../api/helpers/notifications/drawer-entries-helper');
+    // Init: 3 unread
+    (getDrawerEntries as jest.Mock).mockResolvedValueOnce({
+      data: [makeNotification('1'), makeNotification('2'), makeNotification('3')],
+      meta: { count: 3 },
+    });
+    await DrawerSingleton.Instance.initialize(true);
+    expect(DrawerSingleton.getState().unreadCount).toBe(3);
+
+    // Filter returns only 1 notification
+    (getDrawerEntries as jest.Mock).mockResolvedValueOnce({
+      data: [makeNotification('1')],
+      meta: { count: 1 },
+    });
+    await DrawerSingleton.Instance.setFilters(['uuid-rhel-123']);
+
+    // Global unread count must stay at 3, not drop to 1
+    expect(DrawerSingleton.getState().unreadCount).toBe(3);
+  });
+
   it('increments unreadCount locally when a new unread notification arrives', () => {
     const DrawerSingleton = loadSingleton();
     DrawerSingleton.Instance.addNotification(makeNotification('1'));

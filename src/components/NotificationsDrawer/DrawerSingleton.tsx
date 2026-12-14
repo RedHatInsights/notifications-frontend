@@ -97,6 +97,11 @@ export class DrawerSingleton {
   ) => {
     await this.fetchFilterConfig(mounted);
     await this.getNotifications();
+    // Seed unreadCount from the unfiltered initial load; subsequent changes
+    // are tracked locally so filter switches don't reset the global count.
+    DrawerSingleton._state.unreadCount = DrawerSingleton._state.notificationData.filter(
+      (n) => !n.read
+    ).length;
     if (addWsEventListener) {
       // initialize is public, so guard against stacking listeners if it is called again
       DrawerSingleton._unregisterWsListener?.();
@@ -176,9 +181,6 @@ export class DrawerSingleton {
       DrawerSingleton._state.notificationData = data.data || [];
       DrawerSingleton._state.count =
         data.meta?.count ?? DrawerSingleton._state.notificationData.length;
-      DrawerSingleton._state.unreadCount = DrawerSingleton._state.notificationData.filter(
-        (n) => !n.read
-      ).length;
       DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
 
       DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
