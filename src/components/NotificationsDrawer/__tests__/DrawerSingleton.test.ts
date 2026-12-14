@@ -131,22 +131,23 @@ describe('DrawerSingleton live notification cap', () => {
 });
 
 describe('DrawerSingleton unread count', () => {
-  it('reads the unread total from meta.count of an unread-only query on init', async () => {
+  it('derives unreadCount from loaded notifications on init', async () => {
     const DrawerSingleton = loadSingleton();
     const { getDrawerEntries } = jest.requireMock<
       typeof import('../../../api/helpers/notifications/drawer-entries-helper')
     >('../../../api/helpers/notifications/drawer-entries-helper');
-    // First call: getNotifications, second call: fetchUnreadCount
-    (getDrawerEntries as jest.Mock)
-      .mockResolvedValueOnce({ data: [], meta: { count: 50 } })
-      .mockResolvedValueOnce({ data: [], meta: { count: 137 } });
+    (getDrawerEntries as jest.Mock).mockResolvedValueOnce({
+      data: [
+        makeNotification('1', false),
+        makeNotification('2', true),
+        makeNotification('3', false),
+      ],
+      meta: { count: 50 },
+    });
 
     await DrawerSingleton.Instance.initialize(true);
 
-    expect(getDrawerEntries).toHaveBeenCalledWith(
-      expect.objectContaining({ readStatus: false, limit: 1 })
-    );
-    expect(DrawerSingleton.getState().unreadCount).toBe(137);
+    expect(DrawerSingleton.getState().unreadCount).toBe(2);
   });
 
   it('increments unreadCount locally when a new unread notification arrives', () => {
