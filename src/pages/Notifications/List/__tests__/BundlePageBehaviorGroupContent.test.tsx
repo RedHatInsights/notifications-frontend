@@ -476,7 +476,7 @@ describe('src/pages/Notifications/List/BundlePageBehaviorGroupContent', () => {
     expect(screen.getByText(/You do not have access to behavior groups/i)).toBeInTheDocument();
   });
 
-  it('Keeps the filter input mounted while loading so it retains focus', async () => {
+  it('Keeps the filter input mounted and focused while loading', async () => {
     const notifications = getNotifications(policiesApplication, 3);
     const behaviorGroups = getBehaviorGroups([[]]);
 
@@ -490,12 +490,15 @@ describe('src/pages/Notifications/List/BundlePageBehaviorGroupContent', () => {
     await waitForAsyncEvents();
 
     const filterInput = screen.getByPlaceholderText('Filter by event type');
-    expect(filterInput).toBeInTheDocument();
 
-    // Trigger a new fetch by typing in the filter — the input must stay in the DOM
+    // Focus and type in the filter — the input must retain focus throughout
+    await userEvent.click(filterInput);
+    expect(filterInput).toHaveFocus();
+
     await userEvent.type(filterInput, 'Policies');
 
-    // The filter input should still be present (not unmounted by a loading spinner)
-    expect(screen.getByPlaceholderText('Filter by event type')).toBeInTheDocument();
+    // The same input element should still be in the DOM and focused
+    expect(filterInput).toBeInTheDocument();
+    expect(filterInput).toHaveFocus();
   });
 });
