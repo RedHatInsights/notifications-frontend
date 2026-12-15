@@ -250,6 +250,10 @@ export class DrawerSingleton {
       DrawerSingleton._state.unreadCount += 1;
     }
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
+    // Keep the badge responsive without a count request for every WebSocket delivery.
+    if (!notification.read) {
+      DrawerSingleton._state.unreadCount += 1;
+    }
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
   };
   public updateNotificationRead = (id: string, read: boolean) => {
