@@ -47,7 +47,6 @@ const initialState: NotificationDrawerState = {
   bundleIdToNameMap: new Map(),
   hasNotificationsPermissions: false,
   hasUnread: false,
-  unreadCount: 0,
   ready: false,
   initializing: false,
 };
@@ -97,11 +96,6 @@ export class DrawerSingleton {
   ) => {
     await this.fetchFilterConfig(mounted);
     await this.getNotifications();
-    // Seed unreadCount from the unfiltered initial load; subsequent changes
-    // are tracked locally so filter switches don't reset the global count.
-    DrawerSingleton._state.unreadCount = DrawerSingleton._state.notificationData.filter(
-      (n) => !n.read
-    ).length;
     if (addWsEventListener) {
       // initialize is public, so guard against stacking listeners if it is called again
       DrawerSingleton._unregisterWsListener?.();
@@ -207,13 +201,6 @@ export class DrawerSingleton {
               : notification
         );
         DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
-        // Only count rows whose read state actually changed
-        const changed = selected.filter((n) => n.read !== read).length;
-        const delta = read ? -changed : changed;
-        DrawerSingleton._state.unreadCount = Math.max(
-          0,
-          DrawerSingleton._state.unreadCount + delta
-        );
 
         DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
       });
@@ -245,26 +232,13 @@ export class DrawerSingleton {
       notification,
     ]);
     DrawerSingleton._state.count += 1;
-    // New notifications arrive as unread, so bump the local unread count
-    if (!notification.read) {
-      DrawerSingleton._state.unreadCount += 1;
-    }
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
   };
   public updateNotificationRead = (id: string, read: boolean) => {
-    const existing = DrawerSingleton.getState().notificationData.find((n) => n.id === id);
-    const stateChanged = existing && existing.read !== read;
     DrawerSingleton.getState().notificationData = DrawerSingleton.getState().notificationData.map(
       (notification) => (notification.id === id ? { ...notification, read } : notification)
     );
-    // Only adjust if the read state actually changed
-    if (stateChanged) {
-      DrawerSingleton._state.unreadCount = Math.max(
-        0,
-        DrawerSingleton._state.unreadCount + (read ? -1 : 1)
-      );
-    }
     DrawerSingleton._state.hasUnread = this.hasUnreadNotifications();
 
     DrawerSingleton._subs.forEach((sub) => sub.rerenderer());
