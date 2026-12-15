@@ -29,7 +29,6 @@ export type NotificationDrawerState = {
   bundleIdToNameMap: Map<string, string>; // Maps bundle ID (UUID) to bundle name
   hasNotificationsPermissions: boolean;
   hasUnread: boolean;
-  unreadCount: number;
   ready: boolean;
   initializing: boolean;
 };

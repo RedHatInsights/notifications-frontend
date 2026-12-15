@@ -9,7 +9,6 @@ const seedState = (notificationData: NotificationData[], ready = true) => {
   Object.assign(DrawerSingleton.getState(), {
     notificationData,
     hasUnread: notificationData.some((n) => !n.read),
-    unreadCount: notificationData.filter((n) => !n.read).length,
     ready,
     initializing: !ready,
   });
