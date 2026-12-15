@@ -475,4 +475,27 @@ describe('src/pages/Notifications/List/BundlePageBehaviorGroupContent', () => {
 
     expect(screen.getByText(/You do not have access to behavior groups/i)).toBeInTheDocument();
   });
+
+  it('Keeps the filter input mounted while loading so it retains focus', async () => {
+    const notifications = getNotifications(policiesApplication, 3);
+    const behaviorGroups = getBehaviorGroups([[]]);
+
+    mockNotifications(notifications);
+    mockBehaviorGroups(behaviorGroups);
+
+    render(<BundlePageBehaviorGroupContent applications={applications} bundle={bundle} />, {
+      wrapper: getConfiguredAppWrapper(),
+    });
+
+    await waitForAsyncEvents();
+
+    const filterInput = screen.getByPlaceholderText('Filter by event type');
+    expect(filterInput).toBeInTheDocument();
+
+    // Trigger a new fetch by typing in the filter — the input must stay in the DOM
+    await userEvent.type(filterInput, 'Policies');
+
+    // The filter input should still be present (not unmounted by a loading spinner)
+    expect(screen.getByPlaceholderText('Filter by event type')).toBeInTheDocument();
+  });
 });

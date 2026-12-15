@@ -324,10 +324,6 @@ export const BundlePageBehaviorGroupContent: React.FunctionComponent<
               </EmptyState>
             </CardBody>
           </Card>
-        ) : useNotifications.loading ? (
-          <Bullseye>
-            <Spinner />
-          </Bullseye>
         ) : (
           <NotificationsToolbar
             filters={eventTypePage.filters}
@@ -338,18 +334,24 @@ export const BundlePageBehaviorGroupContent: React.FunctionComponent<
             count={count}
             pageAdapter={eventTypePage.pageController}
           >
-            <NotificationsBehaviorGroupTable
-              notifications={notificationRows}
-              behaviorGroupContent={behaviorGroupContent}
-              onBehaviorGroupLinkUpdated={onBehaviorGroupLinkUpdated}
-              onThresholdChange={rbac.canWriteNotifications ? onThresholdChange : undefined}
-              onStartEditing={rbac.canWriteNotifications ? onStartEditing : undefined}
-              onFinishEditing={rbac.canWriteNotifications ? onFinishEditing : undefined}
-              onCancelEditing={rbac.canWriteNotifications ? onCancelEditing : undefined}
-              onSort={eventTypePage.onSort}
-              sortBy={eventTypePage.sortBy}
-              sortDirection={eventTypePage.sortDirection}
-            />
+            {useNotifications.loading ? (
+              <Bullseye>
+                <Spinner />
+              </Bullseye>
+            ) : (
+              <NotificationsBehaviorGroupTable
+                notifications={notificationRows}
+                behaviorGroupContent={behaviorGroupContent}
+                onBehaviorGroupLinkUpdated={onBehaviorGroupLinkUpdated}
+                onThresholdChange={rbac.canWriteNotifications ? onThresholdChange : undefined}
+                onStartEditing={rbac.canWriteNotifications ? onStartEditing : undefined}
+                onFinishEditing={rbac.canWriteNotifications ? onFinishEditing : undefined}
+                onCancelEditing={rbac.canWriteNotifications ? onCancelEditing : undefined}
+                onSort={eventTypePage.onSort}
+                sortBy={eventTypePage.sortBy}
+                sortDirection={eventTypePage.sortDirection}
+              />
+            )}
           </NotificationsToolbar>
         )}
       </Tab>
