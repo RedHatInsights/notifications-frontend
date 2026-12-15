@@ -189,7 +189,9 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
               onChange={onCheckboxToggle}
               id={`notification-select-${notification.id}`}
               name={`notification-select-${notification.id}`}
-              aria-label={intl.formatMessage(messages.selectNotificationForAction)}
+              aria-label={intl.formatMessage(messages.selectNotificationForAction, {
+                title: notification.title,
+              })}
             />
           </div>
           <Dropdown

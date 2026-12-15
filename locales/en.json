@@ -481,7 +481,7 @@
   "resumeDescription": "Enable data collection",
   "selectAll": "Select all ({count})",
   "selectNone": "Select none (0)",
-  "selectNotificationForAction": "Select notification for action",
+  "selectNotificationForAction": "Select {title} for action",
   "service": "Service",
   "severity": "Severity",
   "sslVerification": "SSL Verification",

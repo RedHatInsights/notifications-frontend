@@ -249,7 +249,7 @@ export default defineMessages({
   selectNotificationForAction: {
     id: 'selectNotificationForAction',
     description: 'Aria label for the checkbox on each notification card',
-    defaultMessage: 'Select notification for action',
+    defaultMessage: 'Select {title} for action',
   },
   drawerActionsDropdownAria: {
     id: 'drawerActionsDropdownAria',

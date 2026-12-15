@@ -1534,7 +1534,7 @@
     "description": "Bulk select option to clear the selection"
   },
   "selectNotificationForAction": {
-    "defaultMessage": "Select notification for action",
+    "defaultMessage": "Select {title} for action",
     "description": "Aria label for the checkbox on each notification card"
   },
   "service": {

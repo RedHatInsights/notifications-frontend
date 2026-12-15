@@ -114,7 +114,7 @@ describe('NotificationItem interactions', () => {
     renderNotificationItem(notification, updateNotificationSelected);
 
     const checkbox = screen.getByRole('checkbox', {
-      name: 'Select notification for action',
+      name: 'Select Notification 1 for action',
     });
     await userEvent.click(checkbox);
 
