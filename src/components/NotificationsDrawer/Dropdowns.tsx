@@ -112,7 +112,7 @@ export const FilterDropdown = ({
             icon={
               <Checkbox
                 isChecked={activeFilters.includes(source.value)}
-                onChange={() => handleFilterSelect(undefined, source.value)}
+                onChange={() => {}}
                 id={`notifications-filter-${source.value}`}
                 aria-label={source.title}
               />
