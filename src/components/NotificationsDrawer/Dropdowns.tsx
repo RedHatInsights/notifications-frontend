@@ -10,14 +10,9 @@ import {
   DropdownItem,
   DropdownList,
 } from '@patternfly/react-core/dist/dynamic/components/Dropdown';
-import { Menu } from '@patternfly/react-core/dist/dynamic/components/Menu';
-import { MenuList } from '@patternfly/react-core/dist/dynamic/components/Menu';
-import { MenuItem } from '@patternfly/react-core/dist/dynamic/components/Menu';
-import { MenuGroup } from '@patternfly/react-core/dist/dynamic/components/Menu';
-import { MenuFooter } from '@patternfly/react-core/dist/dynamic/components/Menu';
+import { Checkbox } from '@patternfly/react-core/dist/dynamic/components/Checkbox';
 import { Divider } from '@patternfly/react-core/dist/dynamic/components/Divider';
 import { PopoverPosition } from '@patternfly/react-core/dist/dynamic/components/Popover';
-import { Button } from '@patternfly/react-core/dist/dynamic/components/Button';
 import { Tooltip } from '@patternfly/react-core/dist/dynamic/components/Tooltip';
 
 import FilterIcon from '@patternfly/react-icons/dist/dynamic/icons/filter-icon';
@@ -43,7 +38,7 @@ const localMessages = defineMessages({
   },
   actionsDropdownAria: {
     id: 'notificationsDrawer.dropdowns.actionsDropdownAria',
-    defaultMessage: 'Notifications actions dropdown',
+    defaultMessage: 'Drawer actions dropdown',
   },
 });
 
@@ -105,40 +100,42 @@ export const FilterDropdown = ({
       }}
       id="notifications-filter-dropdown"
     >
-      <Menu onSelect={handleFilterSelect} selected={activeFilters}>
-        <MenuList>
-          <MenuGroup
-            key="filter-label"
-            label={intl.formatMessage(localMessages.showNotificationsFor)}
+      <DropdownList>
+        <DropdownItem key="filter-label" isDisabled className="pf-v6-u-font-weight-bold">
+          {intl.formatMessage(localMessages.showNotificationsFor)}
+        </DropdownItem>
+        {filterConfig.map((source: { value: string; title: string }) => (
+          <DropdownItem
+            key={source.value}
+            onClick={() => handleFilterSelect(undefined, source.value)}
+            isDisabled={isDisabled}
+            icon={
+              <Checkbox
+                isChecked={activeFilters.includes(source.value)}
+                onChange={() => handleFilterSelect(undefined, source.value)}
+                id={`notifications-filter-${source.value}`}
+                aria-label={source.title}
+              />
+            }
           >
-            {filterConfig.map((source: { value: string; title: string }) => (
-              <MenuItem
-                key={source.value}
-                itemId={source.value}
-                hasCheckbox
-                isSelected={activeFilters.includes(source.value)}
-                isDisabled={isDisabled}
-              >
-                {source.title}
-              </MenuItem>
-            ))}
-          </MenuGroup>
-        </MenuList>
-        <Divider />
-        <MenuFooter>
-          <Button
-            variant="link"
-            isInline
-            isDisabled={activeFilters.length === 0}
-            onClick={() => {
-              setActiveFilters([]);
-              setIsFilterDropdownOpen(false);
-            }}
-          >
-            {intl.formatMessage(localMessages.resetFilters)}
-          </Button>
-        </MenuFooter>
-      </Menu>
+            {source.title}
+          </DropdownItem>
+        ))}
+      </DropdownList>
+      <Divider />
+      <DropdownList>
+        <DropdownItem
+          key="reset-filter"
+          id="notifications-filter-reset"
+          isDisabled={activeFilters.length === 0}
+          onClick={() => {
+            setActiveFilters([]);
+            setIsFilterDropdownOpen(false);
+          }}
+        >
+          {intl.formatMessage(localMessages.resetFilters)}
+        </DropdownItem>
+      </DropdownList>
     </Dropdown>
   );
 };
@@ -196,6 +193,7 @@ const ActionDropdownItems = ({
       <DropdownList>
         <DropdownItem
           key="read selected"
+          id="notifications-action-mark-read"
           onClick={() => onUpdateSelectedStatus(true)}
           isDisabled={isBulkActionDisabled}
         >
@@ -203,6 +201,7 @@ const ActionDropdownItems = ({
         </DropdownItem>
         <DropdownItem
           key="unread selected"
+          id="notifications-action-mark-unread"
           onClick={() => onUpdateSelectedStatus(false)}
           isDisabled={isBulkActionDisabled}
         >
@@ -211,10 +210,18 @@ const ActionDropdownItems = ({
       </DropdownList>
       <Divider />
       <DropdownList>
-        <DropdownItem key="event log" onClick={() => onNavigateTo(EVENT_LOG_PATH)}>
+        <DropdownItem
+          key="event log"
+          id="notifications-action-view-event-log"
+          onClick={() => onNavigateTo(EVENT_LOG_PATH)}
+        >
           {intl.formatMessage(messages.viewEventLog)}
         </DropdownItem>
-        <DropdownItem key="event notifications" onClick={() => onNavigateTo(USER_PREFERENCES_PATH)}>
+        <DropdownItem
+          key="event notifications"
+          id="notifications-action-manage-preferences"
+          onClick={() => onNavigateTo(USER_PREFERENCES_PATH)}
+        >
           {intl.formatMessage(messages.manageMyEventNotifications)}
         </DropdownItem>
         {!isOrgAdmin ? (
@@ -222,6 +229,7 @@ const ActionDropdownItems = ({
             <span>
               <DropdownItem
                 key="event configuration"
+                id="notifications-action-configure-events"
                 onClick={() => onNavigateTo(CONFIGURE_EVENTS_PATH)}
                 isDisabled={true}
               >
@@ -232,6 +240,7 @@ const ActionDropdownItems = ({
         ) : (
           <DropdownItem
             key="event configuration"
+            id="notifications-action-configure-events"
             onClick={() => onNavigateTo(CONFIGURE_EVENTS_PATH)}
           >
             {intl.formatMessage(messages.manageEventConfiguration)}

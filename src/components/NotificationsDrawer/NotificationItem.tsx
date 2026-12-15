@@ -187,8 +187,9 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
             <Checkbox
               isChecked={notification.selected}
               onChange={onCheckboxToggle}
-              id="selected-checkbox"
-              name="selected-checkbox"
+              id={`notification-select-${notification.id}`}
+              name={`notification-select-${notification.id}`}
+              aria-label={intl.formatMessage(messages.selectNotificationForAction)}
             />
           </div>
           <Dropdown
