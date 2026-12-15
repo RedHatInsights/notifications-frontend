@@ -1,6 +1,5 @@
 {
   "adminAccessRequired": "Admin-access required",
-  "app.disableExperimentalFeatures": "Disable experimental features",
   "associatedEventTypesTabTitle": "Associated event types",
   "behaviorGroup.actionsSummary.action": "Action",
   "behaviorGroup.actionsSummary.recipient": "Recipient",
