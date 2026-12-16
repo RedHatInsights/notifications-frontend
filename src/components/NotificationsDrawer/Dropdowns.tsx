@@ -107,7 +107,10 @@ export const FilterDropdown = ({
         {filterConfig.map((source: { value: string; title: string }) => (
           <DropdownItem
             key={source.value}
-            onClick={() => handleFilterSelect(undefined, source.value)}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleFilterSelect(undefined, source.value);
+            }}
             isDisabled={isDisabled}
             icon={
               <Checkbox
