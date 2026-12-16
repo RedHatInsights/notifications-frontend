@@ -7,5 +7,3 @@ export const fedramp: Array<Environment> = ['gov', 'govStage', 'gov-beta', 'govS
 export const stagingAndProdStable: Array<Environment> = ['stage', 'prod'];
 
 export const stagingAndProdBeta: Array<Environment> = ['stage-beta', 'prod-beta'];
-
-export const staging: Array<Environment> = ['stage', 'stage-beta'];

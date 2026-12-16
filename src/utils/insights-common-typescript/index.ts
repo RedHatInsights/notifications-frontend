@@ -5,7 +5,6 @@
 // The components found here should be incorporated into the codebase or migrated to a different library.
 
 export { createFetchingClient } from './FetchingConfiguration';
-export { RenderIfTrue } from './RenderIf';
 export { toUtc, fromUtc } from './Date';
 export { Filter, Operator, Sort, Direction, Page } from './Page';
 export type { UseSortReturn } from './useSort';
@@ -17,7 +16,6 @@ export { ExporterJson, ExporterType, ExporterCsv, exporterTypeFromString } from 
 export type { Environment } from './Environment';
 export { getInsightsEnvironment } from './Environment';
 export { useTransformQueryResponse } from './ApiUtils';
-export { InsightsEnvDetector } from './EnvDetector';
 export type {
   ActionModalProps,
   ActionModalError,
