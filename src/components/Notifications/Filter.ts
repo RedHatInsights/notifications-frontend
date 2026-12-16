@@ -3,7 +3,6 @@ import { ClearFilters, Filters, SetFilters } from '../../utils/insights-common-t
 export enum NotificationFilterColumn {
   NAME = 'name',
   APPLICATION = 'application',
-  ACTION = 'action',
 }
 
 export type NotificationFilters = Filters<typeof NotificationFilterColumn>;
