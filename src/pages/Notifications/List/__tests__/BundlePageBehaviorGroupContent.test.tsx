@@ -475,4 +475,37 @@ describe('src/pages/Notifications/List/BundlePageBehaviorGroupContent', () => {
 
     expect(screen.getByText(/You do not have access to behavior groups/i)).toBeInTheDocument();
   });
+
+  it('Keeps the filter input mounted and focused while loading', async () => {
+    const notifications = getNotifications(policiesApplication, 3);
+    const behaviorGroups = getBehaviorGroups([[]]);
+
+    mockNotifications(notifications);
+    mockBehaviorGroups(behaviorGroups);
+
+    render(<BundlePageBehaviorGroupContent applications={applications} bundle={bundle} />, {
+      wrapper: getConfiguredAppWrapper(),
+    });
+
+    await waitForAsyncEvents();
+
+    const filterInput = screen.getByPlaceholderText('Filter by event type');
+
+    // Focus and type — the input must retain focus throughout the fetch cycle.
+    // Without the fix, the toolbar unmounts when loading starts and the input
+    // loses focus (and is removed from the DOM).
+    await userEvent.click(filterInput);
+    expect(filterInput).toHaveFocus();
+
+    await userEvent.type(filterInput, 'Policies');
+
+    // The same input element should still be in the DOM and focused
+    // even after the debounced filter triggers a refetch
+    expect(filterInput).toBeInTheDocument();
+    expect(filterInput).toHaveFocus();
+
+    // Wait for any pending fetches to settle
+    await waitForAsyncEvents();
+    expect(filterInput).toHaveFocus();
+  });
 });
