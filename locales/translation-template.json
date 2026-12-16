@@ -345,7 +345,7 @@
     "description": "Application name"
   },
   "integrations.camelExtrasForm.enableSslVerification": {
-    "defaultMessage": "Enable SSL verification"
+    "defaultMessage": "Enable TLS verification"
   },
   "integrations.camelExtrasForm.endpointUrl": {
     "defaultMessage": "Endpoint URL"
@@ -357,7 +357,7 @@
     "defaultMessage": "Basic auth"
   },
   "integrations.camelForm.enableSslVerification": {
-    "defaultMessage": "Enable SSL verification"
+    "defaultMessage": "Enable TLS verification"
   },
   "integrations.camelForm.endpointUrl": {
     "defaultMessage": "Endpoint URL"
@@ -441,7 +441,7 @@
     "defaultMessage": "Severity"
   },
   "integrations.detailsContent.sslVerification": {
-    "defaultMessage": "SSL Verification"
+    "defaultMessage": "TLS Verification"
   },
   "integrations.dopeBox.configureApplications": {
     "defaultMessage": "Configure applications"
@@ -618,7 +618,7 @@
     "defaultMessage": "Secret token"
   },
   "integrations.expandedContent.sslVerification": {
-    "defaultMessage": "SSL verification"
+    "defaultMessage": "TLS verification"
   },
   "integrations.form.integrationName": {
     "defaultMessage": "Integration name"
@@ -633,7 +633,7 @@
     "defaultMessage": "Endpoint URL"
   },
   "integrations.httpForm.enableSslVerification": {
-    "defaultMessage": "Enable SSL verification"
+    "defaultMessage": "Enable TLS verification"
   },
   "integrations.httpForm.endpointUrl": {
     "defaultMessage": "Endpoint URL"
@@ -1531,8 +1531,8 @@
     "description": "severity"
   },
   "sslVerification": {
-    "defaultMessage": "SSL Verification",
-    "description": "ssl verification"
+    "defaultMessage": "TLS Verification",
+    "description": "TLS verification"
   },
   "status.degradedConnection": {
     "defaultMessage": "Degraded connection"

@@ -65,7 +65,7 @@ const commonFields = (isSlack: boolean, isEdit: boolean, intl: IntlShape) => [
 const sslAlert = {
   name: 'inline-info-alert',
   component: INLINE_ALERT,
-  title: 'SSL verification will be enabled',
+  title: 'TLS verification will be enabled',
   variant: 'info',
 };
 

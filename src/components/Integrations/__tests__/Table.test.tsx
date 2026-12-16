@@ -633,8 +633,8 @@ describe('components/Integrations/Table', () => {
 
     expect(screen.getByText('Endpoint URL')).toBeVisible();
     expect(screen.getByText('Endpoint URL').nextElementSibling!).toHaveTextContent('my-url');
-    expect(screen.getByText('SSL verification')).toBeVisible();
-    expect(screen.getByText('SSL verification').nextElementSibling!).toHaveTextContent('Enabled');
+    expect(screen.getByText('TLS verification')).toBeVisible();
+    expect(screen.getByText('TLS verification').nextElementSibling!).toHaveTextContent('Enabled');
     expect(screen.getByText('Authentication type')).toBeVisible();
     expect(screen.getByText('Authentication type').nextElementSibling!).toHaveTextContent(
       'Secret token'
