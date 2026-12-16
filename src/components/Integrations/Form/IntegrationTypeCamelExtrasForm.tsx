@@ -13,7 +13,7 @@ const messages = defineMessages({
   },
   enableSslVerification: {
     id: 'integrations.camelExtrasForm.enableSslVerification',
-    defaultMessage: 'Enable SSL verification',
+    defaultMessage: 'Enable TLS verification',
   },
   secretToken: {
     id: 'integrations.camelExtrasForm.secretToken',

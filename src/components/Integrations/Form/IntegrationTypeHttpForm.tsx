@@ -13,7 +13,7 @@ const messages = defineMessages({
   },
   enableSslVerification: {
     id: 'integrations.httpForm.enableSslVerification',
-    defaultMessage: 'Enable SSL verification',
+    defaultMessage: 'Enable TLS verification',
   },
   secretToken: {
     id: 'integrations.httpForm.secretToken',

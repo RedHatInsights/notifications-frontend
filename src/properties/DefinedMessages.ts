@@ -110,8 +110,8 @@ export default defineMessages({
   },
   sslVerification: {
     id: 'sslVerification',
-    description: 'ssl verification',
-    defaultMessage: 'SSL Verification',
+    description: 'TLS verification',
+    defaultMessage: 'TLS Verification',
   },
   lastConnectionAttempt: {
     id: 'lastConnectionAttempt',

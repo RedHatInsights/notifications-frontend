@@ -13,7 +13,7 @@ const messages = defineMessages({
   },
   sslVerification: {
     id: 'integrations.expandedContent.sslVerification',
-    defaultMessage: 'SSL verification',
+    defaultMessage: 'TLS verification',
   },
   enabled: {
     id: 'integrations.expandedContent.enabled',

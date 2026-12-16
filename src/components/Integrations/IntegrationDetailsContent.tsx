@@ -15,7 +15,7 @@ const messages = defineMessages({
   },
   sslVerification: {
     id: 'integrations.detailsContent.sslVerification',
-    defaultMessage: 'SSL Verification',
+    defaultMessage: 'TLS Verification',
   },
   severity: {
     id: 'integrations.detailsContent.severity',
