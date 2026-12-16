@@ -3,9 +3,6 @@
     "defaultMessage": "Admin-access required",
     "description": "Admin access required tooltip"
   },
-  "app.disableExperimentalFeatures": {
-    "defaultMessage": "Disable experimental features"
-  },
   "associatedEventTypesTabTitle": {
     "defaultMessage": "Associated event types",
     "description": "associated events tab title"

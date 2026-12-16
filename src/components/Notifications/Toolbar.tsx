@@ -8,7 +8,7 @@ import { useCallback, useMemo } from 'react';
 
 import { PageAdapter } from '../../hooks/usePage';
 import { useTableExportConfig } from '../../hooks/useTableExportConfig';
-import { isExperimental, stagingAndProd } from '../../types/Environments';
+import { stagingAndProd } from '../../types/Environments';
 import { Facet } from '../../types/Notification';
 import { getOuiaProps } from '../../utils/getOuiaProps';
 import {
@@ -88,16 +88,9 @@ export const NotificationsToolbar: React.FunctionComponent<
             },
           }
         : undefined,
-      [NotificationFilterColumn.ACTION]:
-        filterColumns.includes(NotificationFilterColumn.ACTION) &&
-        isExperimental(isBeta(), getEnvironment())
-          ? {
-              label: 'Action',
-              placeholder: 'Filter by action',
-            }
-          : undefined,
+      [NotificationFilterColumn.ACTION]: undefined,
     };
-  }, [props.appFilterOptions, isBeta, getEnvironment, filterColumns]);
+  }, [props.appFilterOptions, filterColumns]);
 
   const bulkSelectProps = React.useMemo(() => {
     const onSelectionChanged = props.onSelectionChanged;
