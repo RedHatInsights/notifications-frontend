@@ -113,7 +113,9 @@ describe('NotificationItem interactions', () => {
     const updateNotificationSelected = jest.fn();
     renderNotificationItem(notification, updateNotificationSelected);
 
-    const checkbox = screen.getByRole('checkbox', { name: '' });
+    const checkbox = screen.getByRole('checkbox', {
+      name: 'Select Notification 1 for action',
+    });
     await userEvent.click(checkbox);
 
     expect(updateNotificationSelected).toHaveBeenCalledWith('1', true);

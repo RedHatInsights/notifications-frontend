@@ -193,6 +193,10 @@
   "behaviorGroups.unauthorized.title": {
     "defaultMessage": "You do not have access to behavior groups"
   },
+  "bulkSelectToggleAria": {
+    "defaultMessage": "Select or deselect all notifications",
+    "description": "Aria label for the bulk select toggle in the drawer header"
+  },
   "configureEvents.unauthorized.body": {
     "defaultMessage": "Contact your organization administrator to request the necessary permissions."
   },
@@ -1429,7 +1433,7 @@
     "defaultMessage": "Notifications"
   },
   "notificationsDrawer.dropdowns.actionsDropdownAria": {
-    "defaultMessage": "Notifications actions dropdown"
+    "defaultMessage": "Drawer actions dropdown"
   },
   "notificationsDrawer.dropdowns.notificationsFilterAria": {
     "defaultMessage": "Notifications filter"
@@ -1521,6 +1525,10 @@
   "selectNone": {
     "defaultMessage": "Select none (0)",
     "description": "Bulk select option to clear the selection"
+  },
+  "selectNotificationForAction": {
+    "defaultMessage": "Select {title} for action",
+    "description": "Aria label for the checkbox on each notification card"
   },
   "service": {
     "defaultMessage": "Service",

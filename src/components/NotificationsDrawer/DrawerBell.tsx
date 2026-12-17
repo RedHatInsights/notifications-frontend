@@ -49,6 +49,7 @@ const DrawerBell: React.ComponentType<DrawerBellProps> = ({ isNotificationDrawer
         className="tooltip-inner-settings-cy"
       >
         <NotificationBadge
+          id="notifications-drawer-toggle"
           className="chr-c-notification-badge"
           variant={hasUnread ? 'unread' : 'read'}
           onClick={() => {

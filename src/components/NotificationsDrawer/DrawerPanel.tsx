@@ -194,6 +194,9 @@ const DrawerPanelBase = ({ toggleDrawer }: DrawerPanelProps) => {
         />
         <BulkSelect
           id="notifications-bulk-select"
+          toggleProps={{
+            'aria-label': intl.formatMessage(messages.bulkSelectToggleAria),
+          }}
           onSelect={(checked) => selectAllNotifications(checked)}
           items={[
             {
@@ -250,7 +253,7 @@ const DrawerPanelBase = ({ toggleDrawer }: DrawerPanelProps) => {
           </LabelGroup>
         </div>
       )}
-      <NotificationDrawerBody>
+      <NotificationDrawerBody id="notifications-drawer-body">
         <NotificationDrawerList>{renderNotifications()}</NotificationDrawerList>
       </NotificationDrawerBody>
     </>

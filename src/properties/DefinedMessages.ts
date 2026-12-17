@@ -246,4 +246,14 @@ export default defineMessages({
     description: 'Aria label for the notification actions dropdown',
     defaultMessage: 'Notification actions dropdown',
   },
+  selectNotificationForAction: {
+    id: 'selectNotificationForAction',
+    description: 'Aria label for the checkbox on each notification card',
+    defaultMessage: 'Select {title} for action',
+  },
+  bulkSelectToggleAria: {
+    id: 'bulkSelectToggleAria',
+    description: 'Aria label for the bulk select toggle in the drawer header',
+    defaultMessage: 'Select or deselect all notifications',
+  },
 });
