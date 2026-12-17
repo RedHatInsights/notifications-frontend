@@ -7,10 +7,10 @@ import {
 } from '@patternfly/react-core/dist/dynamic/components/MenuToggle';
 import {
   Dropdown,
+  DropdownGroup,
   DropdownItem,
   DropdownList,
 } from '@patternfly/react-core/dist/dynamic/components/Dropdown';
-import { Checkbox } from '@patternfly/react-core/dist/dynamic/components/Checkbox';
 import { Divider } from '@patternfly/react-core/dist/dynamic/components/Divider';
 import { PopoverPosition } from '@patternfly/react-core/dist/dynamic/components/Popover';
 import { Tooltip } from '@patternfly/react-core/dist/dynamic/components/Tooltip';
@@ -94,37 +94,28 @@ export const FilterDropdown = ({
       )}
       isOpen={isFilterDropdownOpen}
       onOpenChange={handleOpenChange}
+      onSelect={handleFilterSelect}
       shouldFocusToggleOnSelect={false}
       popperProps={{
         position: PopoverPosition.right,
       }}
       id="notifications-filter-dropdown"
     >
-      <DropdownList>
-        <DropdownItem key="filter-label" isDisabled className="pf-v6-u-font-weight-bold">
-          {intl.formatMessage(localMessages.showNotificationsFor)}
-        </DropdownItem>
-        {filterConfig.map((source: { value: string; title: string }) => (
-          <DropdownItem
-            key={source.value}
-            onClick={(e) => {
-              e.stopPropagation();
-              handleFilterSelect(undefined, source.value);
-            }}
-            isDisabled={isDisabled}
-            icon={
-              <Checkbox
-                isChecked={activeFilters.includes(source.value)}
-                onChange={() => {}}
-                id={`notifications-filter-${source.value}`}
-                aria-label={source.title}
-              />
-            }
-          >
-            {source.title}
-          </DropdownItem>
-        ))}
-      </DropdownList>
+      <DropdownGroup label={intl.formatMessage(localMessages.showNotificationsFor)}>
+        <DropdownList>
+          {filterConfig.map((source: { value: string; title: string }) => (
+            <DropdownItem
+              key={source.value}
+              itemId={source.value}
+              hasCheckbox
+              isSelected={activeFilters.includes(source.value)}
+              isDisabled={isDisabled}
+            >
+              {source.title}
+            </DropdownItem>
+          ))}
+        </DropdownList>
+      </DropdownGroup>
       <Divider />
       <DropdownList>
         <DropdownItem

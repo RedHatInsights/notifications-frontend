@@ -251,11 +251,6 @@ export default defineMessages({
     description: 'Aria label for the checkbox on each notification card',
     defaultMessage: 'Select {title} for action',
   },
-  drawerActionsDropdownAria: {
-    id: 'drawerActionsDropdownAria',
-    description: 'Aria label for the multi-action dropdown in the drawer header',
-    defaultMessage: 'Drawer actions dropdown',
-  },
   bulkSelectToggleAria: {
     id: 'bulkSelectToggleAria',
     description: 'Aria label for the bulk select toggle in the drawer header',

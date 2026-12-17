@@ -277,8 +277,10 @@ test.describe('Notifications Drawer — Bulk Operations', () => {
     const filterDropdown = page.locator('#notifications-filter-dropdown');
     await expect(filterDropdown).toBeVisible();
 
-    // Get filter options (only items with a checkbox, excluding the header and reset)
-    const filterItems = filterDropdown.locator('[role="menuitem"]:has(input[type="checkbox"])');
+    // Get filter options (exclude the reset button)
+    const filterItems = filterDropdown.locator(
+      '[role="menuitem"]:not(#notifications-filter-reset)'
+    );
     const filterCount = await filterItems.count();
 
     expect(filterCount, 'No filter options available').toBeGreaterThanOrEqual(1);

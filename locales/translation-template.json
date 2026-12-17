@@ -213,10 +213,6 @@
   "dateFilter.to": {
     "defaultMessage": "to"
   },
-  "drawerActionsDropdownAria": {
-    "defaultMessage": "Drawer actions dropdown",
-    "description": "Aria label for the multi-action dropdown in the drawer header"
-  },
   "drawerSubtitleShownOfTotal": {
     "defaultMessage": "{total, plural, one {Showing {shown, number} out of # notification.} other {Showing {shown, number} out of # notifications.}}",
     "description": "Subtitle below the notifications drawer header"
