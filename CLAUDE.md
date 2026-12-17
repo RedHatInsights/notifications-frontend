@@ -156,6 +156,15 @@ src/
 - ✅ **Do** run `/pf-class-migration-scanner` skill if migrating old code
 - ⚠️ **Note**: Some components may still use react-table - migration in progress
 
+### PatternFly Accessibility Patterns
+
+- ❌ **Don't** nest interactive elements inside other interactive elements (e.g., `<Checkbox>` inside `<DropdownItem>` or `<Button>`). This creates invalid HTML and breaks screen readers.
+- ✅ **Do** use PatternFly's built-in props for interactive states: `hasCheckbox` and `isSelected` on `DropdownItem` instead of embedding a `<Checkbox>` component.
+- ❌ **Don't** use disabled `<DropdownItem>` elements as section headings.
+- ✅ **Do** use `<DropdownGroup>` with the `label` prop for dropdown section headings.
+- ❌ **Don't** reuse the same `id` or `aria-label` across repeated interactive elements (e.g., all checkboxes sharing `id="selected-checkbox"`).
+- ✅ **Do** generate unique `id` and `aria-label` attributes that identify the specific item (e.g., `id="notification-select-${notification.id}"`).
+
 ### Generated API Clients (CRITICAL)
 
 - ❌ **NEVER** manually edit files in `src/generated/`
@@ -277,6 +286,7 @@ describe('MyComponent', () => {
 6. **Feature Flags**: Check Unleash flags before implementing route changes
 7. **RBAC**: Always wrap protected routes in `CheckReadPermissions`
 8. **Internationalization**: All user-facing text must use `react-intl`
+9. **Accessibility**: Check for nested interactive elements, duplicate IDs, and proper PatternFly component usage for accessibility (see Known Gotchas)
 
 ## PatternFly Skills
 
