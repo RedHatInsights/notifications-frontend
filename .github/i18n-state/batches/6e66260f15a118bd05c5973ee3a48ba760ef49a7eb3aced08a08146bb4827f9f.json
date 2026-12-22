@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "key": "6e66260f15a118bd05c5973ee3a48ba760ef49a7eb3aced08a08146bb4827f9f",
-  "phase": "creating",
+  "phase": "importing",
   "repository": "RedHatInsights/notifications-frontend",
   "baseRef": "master",
   "sourceCommit": "822d4ac5eb104a39ce9ebdb1680fab0e484f081f",
@@ -44,7 +44,104 @@
     }
   },
   "createdAt": "2026-12-22T12:28:31.476Z",
-  "jobs": [],
+  "jobs": [
+    {
+      "uid": "KisNIwe1X5jEbid00k8cl8",
+      "status": "NEW",
+      "providers": [],
+      "targetLang": "zh_cn",
+      "workflowLevel": 1,
+      "workflowStep": {
+        "name": "Translation",
+        "id": "225677",
+        "uid": "Vm1j1nqsDSxM343cSZb17g",
+        "order": 10,
+        "lqaEnabled": true
+      },
+      "filename": "notifications-frontend.ui.en.json",
+      "fullFilename": "notifications-frontend.ui.en.json",
+      "dateDue": null,
+      "dateCreated": "2026-12-22T12:28:37+0000",
+      "updateSourceDate": null,
+      "imported": false,
+      "jobAssignedEmailTemplate": null,
+      "notificationIntervalInMinutes": 0,
+      "continuous": false,
+      "sourceFileUid": "ytEEN1myr8QLf2OjJ5QGc3"
+    },
+    {
+      "uid": "UBHHmwIdyfax2RvuFCsZ10",
+      "status": "NEW",
+      "providers": [],
+      "targetLang": "fr",
+      "workflowLevel": 1,
+      "workflowStep": {
+        "name": "Translation",
+        "id": "225677",
+        "uid": "Vm1j1nqsDSxM343cSZb17g",
+        "order": 10,
+        "lqaEnabled": true
+      },
+      "filename": "notifications-frontend.ui.en.json",
+      "fullFilename": "notifications-frontend.ui.en.json",
+      "dateDue": null,
+      "dateCreated": "2026-12-22T12:28:37+0000",
+      "updateSourceDate": null,
+      "imported": false,
+      "jobAssignedEmailTemplate": null,
+      "notificationIntervalInMinutes": 0,
+      "continuous": false,
+      "sourceFileUid": "ytEEN1myr8QLf2OjJ5QGc3"
+    },
+    {
+      "uid": "TbDO68Od3DEC5hpCKoGWo3",
+      "status": "NEW",
+      "providers": [],
+      "targetLang": "ko",
+      "workflowLevel": 1,
+      "workflowStep": {
+        "name": "Translation",
+        "id": "225677",
+        "uid": "Vm1j1nqsDSxM343cSZb17g",
+        "order": 10,
+        "lqaEnabled": true
+      },
+      "filename": "notifications-frontend.ui.en.json",
+      "fullFilename": "notifications-frontend.ui.en.json",
+      "dateDue": null,
+      "dateCreated": "2026-12-22T12:28:37+0000",
+      "updateSourceDate": null,
+      "imported": false,
+      "jobAssignedEmailTemplate": null,
+      "notificationIntervalInMinutes": 0,
+      "continuous": false,
+      "sourceFileUid": "ytEEN1myr8QLf2OjJ5QGc3"
+    },
+    {
+      "uid": "7ck78hq2o1h0xQy03Z27u8",
+      "status": "NEW",
+      "providers": [],
+      "targetLang": "ja",
+      "workflowLevel": 1,
+      "workflowStep": {
+        "name": "Translation",
+        "id": "225677",
+        "uid": "Vm1j1nqsDSxM343cSZb17g",
+        "order": 10,
+        "lqaEnabled": true
+      },
+      "filename": "notifications-frontend.ui.en.json",
+      "fullFilename": "notifications-frontend.ui.en.json",
+      "dateDue": null,
+      "dateCreated": "2026-12-22T12:28:37+0000",
+      "updateSourceDate": null,
+      "imported": false,
+      "jobAssignedEmailTemplate": null,
+      "notificationIntervalInMinutes": 0,
+      "continuous": false,
+      "sourceFileUid": "ytEEN1myr8QLf2OjJ5QGc3"
+    }
+  ],
   "warningCount": 0,
   "locales": {
     "fr": {
@@ -59,5 +156,6 @@
     "zh_cn": {
       "phase": "pending"
     }
-  }
+  },
+  "importAsyncRequestId": "1963211005"
 }
