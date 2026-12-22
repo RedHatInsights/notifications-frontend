@@ -308,7 +308,10 @@
       "toolingCommitSha": "6601e51155e6c3da39a0af55a8190275500521da"
     },
     "zh_cn": {
-      "phase": "exporting"
+      "phase": "exporting",
+      "toolingCommitShas": [
+        "dbb88c49d7f7984fb4819bc9fbba56d16676a859"
+      ]
     }
   },
   "importAsyncRequestId": "1949072831"
