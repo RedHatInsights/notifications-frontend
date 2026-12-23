@@ -282,8 +282,10 @@
       "pullRequestUrl": "https://github.com/RedHatInsights/notifications-frontend/pull/1140",
       "pullRequestBranch": "i18n/phrase-6e66260f15a118bd-zh-CN",
       "pullRequestBatchKey": "6e66260f15a118bd05c5973ee3a48ba760ef49a7eb3aced08a08146bb4827f9f",
-      "pullRequestAssigneesPending": true,
-      "toolingCommitSha": "037583de9c45f4edb9356461932119f68193a435"
+      "toolingCommitSha": "037583de9c45f4edb9356461932119f68193a435",
+      "pullRequestAssignees": [
+        "apinkert"
+      ]
     }
   },
   "importAsyncRequestId": "1963211005"
