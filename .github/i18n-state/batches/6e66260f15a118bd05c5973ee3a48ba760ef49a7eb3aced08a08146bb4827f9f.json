@@ -250,7 +250,10 @@
       "phase": "pending"
     },
     "ko": {
-      "phase": "exporting"
+      "phase": "exporting",
+      "toolingCommitShas": [
+        "c7e070968d2e821fe13122c4bf2779bec525f7cf"
+      ]
     },
     "zh_cn": {
       "phase": "pending"
