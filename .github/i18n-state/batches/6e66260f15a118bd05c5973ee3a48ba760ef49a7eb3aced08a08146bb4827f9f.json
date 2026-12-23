@@ -250,10 +250,24 @@
       "phase": "pending"
     },
     "ko": {
-      "phase": "exporting",
+      "phase": "pr-created",
       "toolingCommitShas": [
         "c7e070968d2e821fe13122c4bf2779bec525f7cf"
-      ]
+      ],
+      "validationErrors": [],
+      "validationWarnings": [
+        "\"markSelectedAsRead\": particle \"을\" follows a runtime value, but its form depends on whether that value ends in a consonant. Use a combined form such as \"을(를)\", \"이(가)\", \"은(는)\", \"(으)로\", or rephrase.",
+        "\"markSelectedAsUnread\": particle \"을\" follows a runtime value, but its form depends on whether that value ends in a consonant. Use a combined form such as \"을(를)\", \"이(가)\", \"은(는)\", \"(으)로\", or rephrase.",
+        "\"notifications.actionTypeahead.goToSettings\": particle \"로\" follows a runtime value, but its form depends on whether that value ends in a consonant. Use a combined form such as \"을(를)\", \"이(가)\", \"은(는)\", \"(으)로\", or rephrase.",
+        "\"notifications.bundlePage.nonAdminSubtitle\": particle \"로\" follows a runtime value, but its form depends on whether that value ends in a consonant. Use a combined form such as \"을(를)\", \"이(가)\", \"은(는)\", \"(으)로\", or rephrase.",
+        "\"notifications.bundlePage.orgAdminSubtitle\": particle \"로\" follows a runtime value, but its form depends on whether that value ends in a consonant. Use a combined form such as \"을(를)\", \"이(가)\", \"은(는)\", \"(으)로\", or rephrase."
+      ],
+      "pullRequestBodyDigest": "2a838c5f8160c1d01952d9d06c30a2a7f6227efd0938f3f8bdedac31901cf93a",
+      "pullRequestUrl": "https://github.com/RedHatInsights/notifications-frontend/pull/1139",
+      "pullRequestBranch": "i18n/phrase-6e66260f15a118bd-ko",
+      "pullRequestBatchKey": "6e66260f15a118bd05c5973ee3a48ba760ef49a7eb3aced08a08146bb4827f9f",
+      "pullRequestAssigneesPending": true,
+      "toolingCommitSha": "c7e070968d2e821fe13122c4bf2779bec525f7cf"
     },
     "zh_cn": {
       "phase": "pending"
