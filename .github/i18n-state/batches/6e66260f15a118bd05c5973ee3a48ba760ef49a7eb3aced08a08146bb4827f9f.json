@@ -255,10 +255,27 @@
   "warningCount": 0,
   "locales": {
     "fr": {
-      "phase": "exporting",
+      "phase": "pr-created",
       "toolingCommitShas": [
         "de1be08b88a648cb8dcd45e717d2ab1f82167d9f"
-      ]
+      ],
+      "validationErrors": [
+        "\"behaviorGroup.deleteModal.viewEvents\": the source \"other\" branch of plural {count} shows the count, but the translation's does not. Use # where the number belongs."
+      ],
+      "validationWarnings": [
+        "\"behaviorGroup.deleteModal.viewEvents\": the source \"one\" branch of plural {count} shows the count, but the translation's does not. Use # where the number belongs.",
+        "\"integrations.camelForm.secretTokenHelper\": a regular space precedes : ; ! ? or » (or follows «), so the line can break before the punctuation. Use a non-breaking space (U+00A0, or narrow U+202F).",
+        "\"integrations.connectionAlert.lastAttempts\": a regular space precedes : ; ! ? or » (or follows «), so the line can break before the punctuation. Use a non-breaking space (U+00A0, or narrow U+202F).",
+        "\"integrations.emptyState.whyIntegrate\": a regular space precedes : ; ! ? or » (or follows «), so the line can break before the punctuation. Use a non-breaking space (U+00A0, or narrow U+202F).",
+        "\"integrations.httpForm.secretTokenHelper\": a regular space precedes : ; ! ? or » (or follows «), so the line can break before the punctuation. Use a non-breaking space (U+00A0, or narrow U+202F).",
+        "\"integrations.test.placeholder\": a regular space precedes : ; ! ? or » (or follows «), so the line can break before the punctuation. Use a non-breaking space (U+00A0, or narrow U+202F)."
+      ],
+      "pullRequestBodyDigest": "95719d267905c668de3c00a018b1c603b25e38d1312181a6dc2039c966605b5a",
+      "pullRequestUrl": "https://github.com/RedHatInsights/notifications-frontend/pull/1141",
+      "pullRequestBranch": "i18n/phrase-6e66260f15a118bd-fr",
+      "pullRequestBatchKey": "6e66260f15a118bd05c5973ee3a48ba760ef49a7eb3aced08a08146bb4827f9f",
+      "pullRequestAssigneesPending": true,
+      "toolingCommitSha": "de1be08b88a648cb8dcd45e717d2ab1f82167d9f"
     },
     "ja": {
       "phase": "pending"
