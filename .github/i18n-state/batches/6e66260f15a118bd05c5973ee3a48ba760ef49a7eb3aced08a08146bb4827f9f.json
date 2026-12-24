@@ -280,7 +280,10 @@
       ]
     },
     "ja": {
-      "phase": "exporting"
+      "phase": "exporting",
+      "toolingCommitShas": [
+        "3c370fa51e0934abdf2060d57025a1ff67c3c864"
+      ]
     },
     "ko": {
       "phase": "pr-created",
