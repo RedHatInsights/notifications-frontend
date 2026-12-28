@@ -50,11 +50,7 @@ export interface NotificationsToolbarProps extends OuiaProps {
   pageCount?: number;
 }
 
-const allFilterColumns = [
-  NotificationFilterColumn.NAME,
-  NotificationFilterColumn.APPLICATION,
-  NotificationFilterColumn.ACTION,
-];
+const allFilterColumns = [NotificationFilterColumn.NAME, NotificationFilterColumn.APPLICATION];
 
 export const NotificationsToolbar: React.FunctionComponent<
   React.PropsWithChildren<NotificationsToolbarProps>
@@ -88,7 +84,6 @@ export const NotificationsToolbar: React.FunctionComponent<
             },
           }
         : undefined,
-      [NotificationFilterColumn.ACTION]: undefined,
     };
   }, [props.appFilterOptions, filterColumns]);
 

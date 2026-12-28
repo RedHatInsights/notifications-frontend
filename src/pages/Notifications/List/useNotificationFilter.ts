@@ -19,14 +19,11 @@ export const useNotificationFilter = (
     const useUrlStateName = (defaultValue?: string) => useUrlStateString('name', defaultValue);
     const useUrlStateApplication = (defaultValue?: Array<string>) =>
       useUrlStateMultipleOptions('app', initialAppOptions, defaultValue);
-    const useUrlStateAction = (defaultValue?: string) => useUrlStateString('action', defaultValue);
 
     return (column: NotificationFilterColumn) => {
       switch (column) {
         case NotificationFilterColumn.NAME:
           return initUseUrlState ? useUrlStateName : useState;
-        case NotificationFilterColumn.ACTION:
-          return initUseUrlState ? useUrlStateAction : useState;
         case NotificationFilterColumn.APPLICATION:
           return initUseUrlState ? useUrlStateApplication : useState;
         default:
